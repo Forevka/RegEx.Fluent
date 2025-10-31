@@ -1,25 +1,23 @@
-﻿using System.Collections.Concurrent;
-using System.Text.RegularExpressions;
-
-namespace RegEx.Fluent.Builder;
 using System;
 using System.Collections.Concurrent;
 using System.Collections.Generic;
 using System.Text.RegularExpressions;
 
+namespace RegEx.Fluent.Builder;
+
 public class NamedRegexRepository : INamedRegexRepository
 {
-    private readonly ConcurrentDictionary<string, Regex> _regexes = new ConcurrentDictionary<string, Regex>();
+    private readonly ConcurrentDictionary<string, Regex> _regexes = new();
 
     public void Register(string name, RegexBuilder builder, bool compile = false)
     {
         if (string.IsNullOrWhiteSpace(name))
             throw new ArgumentException("Name cannot be null or whitespace", nameof(name));
 
-        // Build the regex pattern and get the options from the builder.
         var pattern = builder.Build();
         var options = builder.Options;
-        if (compile) options |= RegexOptions.Compiled;
+        if (compile)
+            options |= RegexOptions.Compiled;
 
         var regex = new Regex(pattern, options);
         if (!_regexes.TryAdd(name, regex))

@@ -7,4 +7,8 @@
     <Nullable>enable</Nullable>
   </PropertyGroup>
 
+  <ItemGroup>
+    <ProjectReference Include="..\RegEx.Fluent.Builder\RegEx.Fluent.Builder.csproj" />
+  </ItemGroup>
+
 </Project>

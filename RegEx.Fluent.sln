@@ -9,7 +9,7 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "RegEx.Fluent.Builder", "Reg
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "RegEx.Fluent.Builder.Components", "RegEx.Fluent.Builder.Components\RegEx.Fluent.Builder.Components.csproj", "{5A4C0AF7-4F7E-47EF-A70F-394027520BB8}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "RegEx.Fluent.Builder.Tests", "..\RegEx.Fluent.Builder.Tests\RegEx.Fluent.Builder.Tests.csproj", "{8BFE3044-B651-4A77-96D0-06442C02D820}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "RegEx.Fluent.Builder.Tests", "RegEx.Fluent.Builder.Tests\RegEx.Fluent.Builder.Tests.csproj", "{8BFE3044-B651-4A77-96D0-06442C02D820}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution

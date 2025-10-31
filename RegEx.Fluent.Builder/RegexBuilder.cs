@@ -33,6 +33,16 @@ public class RegexBuilder
 
     public RegexBuilder AppendRaw(string pattern)
     {
+        if (pattern is null)
+            throw new ArgumentNullException(nameof(pattern));
+        _components.Add(new PatternComponent(pattern));
+        return this;
+    }
+
+    private RegexBuilder AppendToken(string pattern)
+    {
+        if (string.IsNullOrEmpty(pattern))
+            throw new ArgumentException("Pattern token cannot be null or empty.", nameof(pattern));
         _components.Add(new PatternComponent(pattern));
         return this;
     }
@@ -51,8 +61,47 @@ public class RegexBuilder
 
     public RegexBuilder AnyCharacter()
     {
-        _components.Add(new PatternComponent("."));
-        return this;
+        return AppendToken(".");
+    }
+
+    public RegexBuilder Digit()
+    {
+        return AppendToken("\\d");
+    }
+
+    public RegexBuilder NonDigit()
+    {
+        return AppendToken("\\D");
+    }
+
+    public RegexBuilder WordChar()
+    {
+        return AppendToken("\\w");
+    }
+
+    public RegexBuilder NonWordChar()
+    {
+        return AppendToken("\\W");
+    }
+
+    public RegexBuilder Whitespace()
+    {
+        return AppendToken("\\s");
+    }
+
+    public RegexBuilder NonWhitespace()
+    {
+        return AppendToken("\\S");
+    }
+
+    public RegexBuilder WordBoundary()
+    {
+        return AppendToken("\\b");
+    }
+
+    public RegexBuilder NonWordBoundary()
+    {
+        return AppendToken("\\B");
     }
 
     public RegexBuilder AtLeast(int min)
@@ -87,7 +136,43 @@ public class RegexBuilder
 
     public RegexBuilder Between(int min, int max)
     {
-        _components.Add(new QuantifierComponent("{" + min + "," + max + "}"));
+        return Repeat(min, max);
+    }
+
+    public RegexBuilder Repeat(int min, int? max = null, bool lazy = false)
+    {
+        if (min < 0)
+            throw new ArgumentOutOfRangeException(nameof(min), "Minimum repetitions must be zero or greater.");
+        if (max.HasValue && max.Value < min)
+            throw new ArgumentOutOfRangeException(nameof(max), "Maximum repetitions must be greater than or equal to minimum.");
+
+        string quantifier;
+        if (!max.HasValue)
+        {
+            quantifier = min switch
+            {
+                0 => "*",
+                1 => "+",
+                _ => $"{{{min},}}"
+            };
+        }
+        else if (max.Value == min)
+        {
+            quantifier = $"{{{min}}}";
+        }
+        else if (min == 0 && max.Value == 1)
+        {
+            quantifier = "?";
+        }
+        else
+        {
+            quantifier = $"{{{min},{max.Value}}}";
+        }
+
+        if (lazy)
+            quantifier += "?";
+
+        _components.Add(new QuantifierComponent(quantifier));
         return this;
     }
 
